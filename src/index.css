@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+/* Dark mode is driven by a `.dark` class on <html> (see useTheme.js). */
+@custom-variant dark (&:where(.dark, .dark *));
+/* Only true mouse/trackpad devices — keeps controls visible on touch screens. */
+@custom-variant can-hover (@media (hover: hover) and (pointer: fine));
+
+/* ---------------------------------------------------------------------------
+ * Brand palette: deep forest green, cream, black (+ a muted clay for warnings)
+ * ------------------------------------------------------------------------ */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, "Times New Roman", serif;
+
+  --color-forest-50: #eef5f0;
+  --color-forest-100: #d9e9de;
+  --color-forest-200: #b3d3bf;
+  --color-forest-300: #86b89a;
+  --color-forest-400: #5a9a76;
+  --color-forest-500: #3b7d5a;
+  --color-forest-600: #2a6446;
+  --color-forest-700: #1f4f37;
+  --color-forest-800: #173d2b;
+  --color-forest-900: #112e21;
+  --color-forest-950: #0a1d15;
+
+  --color-cream-50: #fdfbf6;
+  --color-cream-100: #f8f3e7;
+  --color-cream-200: #f0e8d4;
+  --color-cream-300: #e4d8bb;
+  --color-cream-400: #d2c19a;
+
+  --color-ink-300: #a7aaa5;
+  --color-ink-400: #80847f;
+  --color-ink-500: #5d615c;
+  --color-ink-600: #444843;
+  --color-ink-700: #2d302d;
+  --color-ink-800: #1c1e1c;
+  --color-ink-900: #121312;
+  --color-ink-950: #0a0b0a;
+
+  --color-clay-300: #e7ae90;
+  --color-clay-400: #d48562;
+  --color-clay-500: #b9623d;
+  --color-clay-600: #9c4c2b;
+  --color-clay-700: #7d3b21;
+
+  --shadow-toast: 0 16px 40px -12px rgb(10 11 10 / 0.45);
+
+  --animate-task-in: task-in 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-fade-up: fade-up 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-toast-in: toast-in 340ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+  --animate-toast-timer: toast-timer 6s linear forwards;
+  --animate-shake: shake 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  --animate-pop: pop 280ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+
+  @keyframes task-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.99); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes toast-timer {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+  @keyframes shake {
+    10%, 90% { transform: translateX(-1px); }
+    20%, 80% { transform: translateX(2px); }
+    30%, 50%, 70% { transform: translateX(-4px); }
+    40%, 60% { transform: translateX(4px); }
+  }
+  @keyframes pop {
+    0% { opacity: 0; transform: scale(0.5); }
+    60% { opacity: 1; transform: scale(1.15); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+}
+
+/* Semantic colours. Components use these names (bg-surface, text-muted...),
+   and light/dark mode simply swaps the values underneath. */
+@theme inline {
+  --color-canvas: var(--cue-canvas);
+  --color-surface: var(--cue-surface);
+  --color-surface-2: var(--cue-surface-2);
+  --color-line: var(--cue-line);
+  --color-line-strong: var(--cue-line-strong);
+  --color-fg: var(--cue-fg);
+  --color-fg-soft: var(--cue-fg-soft);
+  --color-muted: var(--cue-muted);
+  --color-accent: var(--cue-accent);
+  --color-accent-hover: var(--cue-accent-hover);
+  --color-accent-fg: var(--cue-accent-fg);
+  --color-accent-soft: var(--cue-accent-soft);
+  --color-accent-text: var(--cue-accent-text);
+  --color-danger: var(--cue-danger);
+  --color-danger-soft: var(--cue-danger-soft);
+  --shadow-card: var(--cue-shadow-card);
+}
+
+:root {
+  --cue-canvas: #f6f1e4;
+  --cue-surface: #fdfbf6;
+  --cue-surface-2: #f0e9d8;
+  --cue-line: #e4dac3;
+  --cue-line-strong: #cbbd9c;
+  --cue-fg: #121312;
+  --cue-fg-soft: #2d302d;
+  --cue-muted: #62665f;
+  --cue-accent: #173d2b;
+  --cue-accent-hover: #112e21;
+  --cue-accent-fg: #f8f3e7;
+  --cue-accent-soft: #dcebe0;
+  --cue-accent-text: #1f5a3e;
+  --cue-danger: #a3472a;
+  --cue-danger-soft: #f6e1d6;
+  --cue-ring: #2a6446;
+  --cue-shadow-card: 0 1px 2px rgb(17 46 33 / 0.05), 0 10px 28px -14px rgb(17 46 33 / 0.22);
+  color-scheme: light;
+}
+
+.dark {
+  --cue-canvas: #0a0b0a;
+  --cue-surface: #121412;
+  --cue-surface-2: #1b1e1b;
+  --cue-line: #262a26;
+  --cue-line-strong: #3a403a;
+  --cue-fg: #f0e9d8;
+  --cue-fg-soft: #d9d1bd;
+  --cue-muted: #959990;
+  --cue-accent: #2a6446;
+  --cue-accent-hover: #317354;
+  --cue-accent-fg: #f8f3e7;
+  --cue-accent-soft: #14281e;
+  --cue-accent-text: #8cc3a2;
+  --cue-danger: #e39a7b;
+  --cue-danger-soft: #2b1a12;
+  --cue-ring: #86b89a;
+  --cue-shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px -14px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-canvas font-sans text-fg antialiased;
+    font-feature-settings: "cv11", "ss01", "ss03";
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+  ::selection {
+    background-color: var(--cue-accent);
+    color: var(--cue-accent-fg);
+  }
+  button:not(:disabled),
+  select,
+  [role="button"] {
+    cursor: pointer;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.65;
+  }
+  input[type="search"]::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}
+
+/* Consistent, accessible keyboard focus indicator. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--cue-ring);
+    outline-offset: 2px;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Respect "reduce motion". The undo timer bar is exempt because it is a
+   functional countdown, not decoration. */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.toast-timer),
+  *:not(.toast-timer)::before,
+  *:not(.toast-timer)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
