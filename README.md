@@ -2,6 +2,8 @@
 
 **Tasks, right on cue.** Cue is a calm, focused to-do list dashboard built with React, Vite and Tailwind CSS. It runs entirely in your browser: no accounts, no servers, no paid APIs. Your tasks are saved locally and survive page refreshes.
 
+**Live demo:** [cue-eight-rho.vercel.app](https://cue-eight-rho.vercel.app)
+
 ---
 
 ## Features
